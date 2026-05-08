@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home page</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- 1. The Sidebar Toggle (Kept consistent with your other pages) -->
+    <button
+      class="btn btn-light m-3 position-fixed"
+      type="button"
+      data-bs-toggle="offcanvas"
+      data-bs-target="#sidebarMenu"
+      style="z-index: 1050"
+    >
+      ☰ Menu
+    </button>
+
+    <!-- 2. The Sidebar Navigation -->
+    <div
+      class="offcanvas offcanvas-start text-bg-dark"
+      tabindex="-1"
+      id="sidebarMenu"
+    >
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title">Navigation</h5>
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          data-bs-dismiss="offcanvas"
+        ></button>
+      </div>
+      <div class="offcanvas-body">
+        <ul class="nav nav-pills flex-column mb-auto">
+          <li>
+            <a href="week5_ex04_index.html" class="nav-link active">Home</a>
+          </li>
+          <li>
+            <a href="week5_ex04_products.html" class="nav-link text-white"
+              >All Products</a
+            >
+          </li>
+          <li>
+            <a href="week5_ex04_about.html" class="nav-link text-white"
+              >About Us</a
+            >
+          </li>
+          <li>
+            <a href="week5_ex04_contact.html" class="nav-link text-white"
+              >Contact</a
+            >
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!-- 3. The Hero Section (Huge background picture) -->
+    <!-- We use vh-100 to make it fill the whole screen -->
+    <header
+      class="d-flex align-items-center justify-content-center text-center text-white"
+      style="
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+          url(&quot;https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1600&quot;)
+            center/cover no-repeat;
+        height: 100vh;
+        width: 100%;
+      "
+    >
+      <div class="container">
+        <!-- Huge Text in the middle -->
+        <h1 class="display-1 fw-bold text-uppercase mb-3">
+          Welcome to ProCleats
+        </h1>
+        <p class="lead fs-3 mb-4">
+          The ultimate destination for the beautiful game.
+        </p>
+        <a
+          href="week5_ex04_products.html"
+          class="btn btn-outline-light btn-lg px-5"
+          >Shop All Cleats</a
+        >
+      </div>
+    </header>
+    <!-- 1. Simple Footer Section -->
+    <footer class="bg-dark text-white py-4 mt-auto">
+      <div class="container">
+        <div class="row align-items-center">
+          <!-- Brand & Copyright -->
+          <div class="col-md-4 text-center text-md-start mb-3 mb-md-0">
+            <h5 class="text-uppercase fw-bold mb-1">ProCleats</h5>
+            <p class="small mb-0 text-white-50">
+              &copy; 2026 ProCleats Inc. All rights reserved.
+            </p>
+          </div>
+          <!-- Social/Contact Info -->
+          <div class="col-md-4 text-center text-md-end">
+            <p class="small mb-0 text-white-50">Follow the beautiful game</p>
+            <div class="small fw-bold">info@procleats.com</div>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
