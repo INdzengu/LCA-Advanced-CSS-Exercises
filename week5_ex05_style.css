@@ -1,0 +1,259 @@
+/* --- 1. SETUP & VARIABLES --- */
+:root {
+  --bg: #000000;
+  --nav-bg: #1a1a1a;
+  --blue: #007bff;
+  --text: #ffffff;
+  --gray: #b3b3b3;
+  --transition: all 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.blue-text {
+  color: var(--blue);
+}
+
+/* --- 2. NAVIGATION (Flexbox) --- */
+header {
+  background: var(--nav-bg);
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+}
+nav ul li {
+  margin-left: 25px;
+}
+nav ul li a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 400;
+  transition: var(--transition);
+}
+nav ul li a:hover {
+  color: var(--blue);
+}
+
+/* --- 3. HERO SECTION (Flexbox/Grid) --- */
+.hero {
+  height: 85vh; /* Realistic gap below nav */
+  display: flex;
+  align-items: center;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero-text h1 {
+  font-size: 3.5rem;
+  margin-bottom: 10px;
+}
+.tagline {
+  font-size: 1.1rem;
+  color: var(--gray);
+  margin-bottom: 30px;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 15px;
+}
+.btn {
+  padding: 12px 28px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: var(--transition);
+  border: none;
+  cursor: pointer;
+}
+.btn-primary {
+  background: var(--blue);
+  color: white;
+}
+.btn-secondary {
+  border: 2px solid var(--blue);
+  color: var(--blue);
+}
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
+}
+
+.hero-img img {
+  width: 100%;
+  border-radius: 20px;
+  border: 3px solid var(--blue);
+}
+
+/* --- 4. ABOUT & SKILLS (Flexbox/Grid) --- */
+.about-skills {
+  padding: 60px 0;
+  background: #0a0a0a;
+}
+.split-layout {
+  display: flex;
+  gap: 60px;
+}
+
+.about-content,
+.skills-content {
+  flex: 1;
+}
+h2 {
+  margin-bottom: 20px;
+  border-left: 4px solid var(--blue);
+  padding-left: 15px;
+}
+
+.skills-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.bar {
+  background: #333;
+  height: 8px;
+  border-radius: 10px;
+  margin-top: 5px;
+}
+.fill {
+  background: var(--blue);
+  height: 100%;
+  border-radius: 10px;
+}
+
+/* --- 5. PROJECTS (CSS Grid) --- */
+.projects {
+  padding: 80px 0;
+}
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.project-card {
+  background: #111;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  transition: var(--transition);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+  border: 1px solid #222;
+}
+
+.project-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--blue);
+  box-shadow: 0 10px 30px rgba(0, 123, 255, 0.2);
+}
+
+.project-link {
+  color: var(--blue);
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 15px;
+}
+
+/* --- 6. CONTACT & FOOTER --- */
+.contact {
+  padding: 80px 0;
+  text-align: center;
+}
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 500px;
+  margin: 30px auto;
+}
+input,
+textarea {
+  padding: 15px;
+  background: #111;
+  border: 1px solid #333;
+  color: white;
+  border-radius: 5px;
+}
+
+footer {
+  padding: 40px;
+  background: var(--nav-bg);
+  text-align: center;
+  color: var(--gray);
+  font-size: 0.9rem;
+}
+
+/* --- 7. RESPONSIVE DESIGN (3 Media Queries) --- */
+
+/* Tablet: 2 columns */
+@media (max-width: 1024px) {
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .hero-btns {
+    justify-content: center;
+  }
+  .split-layout {
+    flex-direction: column;
+  }
+}
+
+/* Specific Tablet Adjustment (768px) */
+@media (max-width: 768px) {
+  .hero-text h1 {
+    font-size: 2.5rem;
+  }
+}
+
+/* Mobile: Single Column */
+@media (max-width: 480px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+  header .container {
+    flex-direction: column;
+    gap: 10px;
+  }
+  nav ul li {
+    margin: 0 10px;
+  }
+}
